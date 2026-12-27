@@ -9,7 +9,7 @@ export default function Rooms() {
   return <section id="rooms" className="grid bg-sage lg:grid-cols-[.85fr_1.15fr]">
     <div className="px-[8%] py-14 lg:px-[12%] lg:py-20">
       <h2 className="text-[56px] leading-[1.05] tracking-[-.01em] sm:text-[68px] font-semibold">Rooms &amp; rates</h2>
-      <p className="mt-5 mb-8 max-w-md text-sm leading-7 text-muted">Sample nightly rates in naira. Breakfast is included with every room.</p>
+      <p className="mt-5 mb-8 max-w-md text-sm leading-7 text-muted">Nightly rates in naira. Breakfast is included with every room.</p>
       <div className="space-y-3">{rooms.map((room, index) => <div key={room.id} className={active === index ? "bg-white p-5" : "p-5"}>
         <h3><button type="button" aria-expanded={active === index} aria-controls={`room-preview-${room.id}`} onClick={() => setActive(index)} className="flex w-full items-center justify-between gap-4 text-left text-2xl font-semibold tracking-[-.01em] sm:text-[28px]"><span>{room.name}</span><SiteIcon name="down" size={18} className={active === index ? "rotate-180" : ""} /></button></h3>
         <div id={`room-preview-${room.id}`} hidden={active !== index}>

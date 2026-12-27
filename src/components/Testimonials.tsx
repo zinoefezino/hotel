@@ -46,7 +46,6 @@ export default function Testimonials() {
         >
           What guests say
         </h2>
-        <span className="rounded-full bg-sage px-3 py-1 text-xs font-medium">Sample guest stories</span>
       </div>
       <div className="mt-10 max-w-3xl sm:mt-14">
         <div className="grid" aria-live="polite" aria-atomic="true">

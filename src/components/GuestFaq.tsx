@@ -16,7 +16,7 @@ const questions = [
   },
   {
     question: "What if my plans change?",
-    answer: "Sample terms give free cancellation until 6:00 pm on the day before arrival, and date changes are free up to 24 hours before arrival when rooms are available. Payment is by bank transfer or POS at the hotel.",
+    answer: "Cancellation is free until 6:00 pm on the day before arrival, and date changes are free up to 24 hours before arrival when rooms are available. Payment is by bank transfer or POS at the hotel.",
   },
   {
     question: "Can the hotel pick me up from the airport?",
@@ -31,8 +31,7 @@ export default function GuestFaq() {
       <div>
         <div className="flex flex-wrap items-center gap-4">
           <h2 id="guest-faq-title" className="text-[42px] leading-[1.05] tracking-[-.01em] sm:text-[68px] font-semibold">Before<br />you book</h2>
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">Sample answers</span>
-        </div>
+          </div>
         <p className="mt-6 max-w-md text-sm leading-7 text-muted">Check in times, power, parking and cancellation, answered plainly so you can book your Warri stay with confidence.</p>
         <Button href="/policies" variant="light" icon="none" className="mt-8">Read hotel policies</Button>
       </div>

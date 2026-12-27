@@ -58,6 +58,6 @@ export default function BookDirect() {
         </ul>
       </div>
     </div>
-    <p className="mt-5 text-xs text-muted">Sample comparison for this concept website. Direct booking terms are listed on the policies page.</p>
+    <p className="mt-5 text-xs text-muted">Direct booking terms are listed on the policies page.</p>
   </section>;
 }

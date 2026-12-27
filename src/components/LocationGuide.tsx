@@ -10,7 +10,7 @@ const places = [
   { name: "Osubi Airport", time: "25 to 35 minutes" },
 ] as const;
 
-/** Sample drive times from the hotel to familiar Warri landmarks. */
+/** Drive times from the hotel to familiar Warri landmarks. */
 export default function LocationGuide() {
   return <section aria-labelledby="location-guide-title" className="px-[7%] py-16 sm:px-[6%] sm:py-20">
     <div className="grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-16">
@@ -22,14 +22,14 @@ export default function LocationGuide() {
         <Button href="/contact" icon="local" className="mt-8">Contact &amp; directions</Button>
       </div>
       <div>
-        <p className="flex items-center gap-2 text-sm font-medium"><SiteIcon name="local" size={18} className="text-forest" />Sample drive times from Aurelia</p>
+        <p className="flex items-center gap-2 text-sm font-medium"><SiteIcon name="local" size={18} className="text-forest" />Drive times from Aurelia</p>
         <ul data-reveal="section" className="mt-5 divide-y divide-forest/10 rounded-sm bg-sage/50 px-6">
           {places.map((place) => <li key={place.name} className="flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3">
             <span className="text-base font-medium">{place.name}</span>
             <span className="text-sm text-muted">{place.time} by car</span>
           </li>)}
         </ul>
-        <p className="mt-4 text-xs leading-6 text-muted">Sample times for this concept website. Allow extra time when Warri traffic is heavy, especially around Effurun in the evening.</p>
+        <p className="mt-4 text-xs leading-6 text-muted">Allow extra time when Warri traffic is heavy, especially around Effurun in the evening.</p>
       </div>
     </div>
   </section>;

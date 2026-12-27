@@ -4,7 +4,7 @@ import SiteIcon from "./SiteIcon";
 
 export default function Experiences() {
   return <section id="experiences" className="grid scroll-mt-8 bg-sage md:grid-cols-2">
-    <img data-reveal="image" className="h-[350px] w-full object-cover md:h-full md:min-h-[660px]" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85" alt="Peaceful spa pool with tropical plants and warm natural finishes" width={1200} height={1000} loading="lazy" />
+    <img data-reveal="image" className="h-[350px] w-full object-cover md:h-full md:min-h-[660px]" src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1200&q=85" alt="Peaceful spa pool with tropical plants and warm natural finishes" width={1200} height={1000} loading="lazy" />
     <div className="px-[8%] py-[50px] md:px-[13%] lg:py-[75px]">
       
       <SectionHeading>Restaurant, pool<br />&amp; local trips</SectionHeading>

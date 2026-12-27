@@ -40,11 +40,11 @@ export default function StayPlanner({ initialRoom = "standard" }: { initialRoom?
       <label className={labelStyle}>Check out<input className={fieldStyle} name="departure" type="date" required /></label>
       <label className={labelStyle}>Guests<select className={fieldStyle} name="guests" defaultValue="2">{[1,2,3,4].map((n) => <option key={n} value={n}>{n} {n === 1 ? "guest" : "guests"}</option>)}</select></label>
       <label className={labelStyle}>Your room<select className={fieldStyle} name="room" defaultValue={initialRoom}>{rooms.map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}</select></label>
-      <Button type="submit" className="justify-self-start whitespace-nowrap sm:col-span-2 lg:col-span-4">See sample total</Button>
+      <Button type="submit" className="justify-self-start whitespace-nowrap sm:col-span-2 lg:col-span-4">See your total</Button>
     </form>
     {error && <p id="booking-error" className="p-4 text-[13px] text-[#962f24]" role="alert">{error}</p>}
     <div aria-live="polite">{estimate && <StayEstimate estimate={estimate} />}</div>
-    <p className="mt-[18px] text-[10px] text-[#79816f]">Sample rates in naira · Breakfast included · No payment taken here</p>
+    <p className="mt-[18px] text-[10px] text-[#79816f]">Rates in naira · Breakfast included · No payment taken here</p>
   </div>;
 }
 

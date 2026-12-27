@@ -31,10 +31,10 @@ export default function RoomDetailPage() {
         <p className="mt-4 mb-7 text-sm text-muted">For up to {room.capacity} guests · Breakfast included</p>
         <Button href={whatsappUrl(`${sampleWhatsAppMessage}\n\nRoom I am looking at: ${room.name} (${formatMoney(room.rate)}/night)`)} target="_blank" rel="noreferrer" icon="whatsapp" aria-label={`Book the ${room.name} on WhatsApp`} className="w-full">Book this room</Button>
         <Button href={`/stay?room=${room.id}`} variant="outline-dark" icon="calendar" className="mt-3 w-full">Check dates &amp; total</Button>
-        <p className="mt-5 text-xs leading-5 text-muted">Sample nightly rate in naira. Availability is confirmed on WhatsApp.</p>
+        <p className="mt-5 text-xs leading-5 text-muted">Nightly rate in naira. Availability is confirmed on WhatsApp.</p>
       </aside>
     </section>
-    <section className="px-[7%] pb-20 sm:px-[6%]"><div data-reveal="section" className="flex flex-col justify-between gap-5 rounded-sm bg-forest p-8 text-white sm:flex-row sm:items-center"><div><h2 className="text-[34px] tracking-[-.01em] font-semibold">Check in, cancellation &amp; policies.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/75">Check in from 2:00 pm, check out by 12:00 noon. Read the sample booking and cancellation terms before you book.</p></div><Button href="/policies" variant="light" icon="none">Hotel policies</Button></div></section>
+    <section className="px-[7%] pb-20 sm:px-[6%]"><div data-reveal="section" className="flex flex-col justify-between gap-5 rounded-sm bg-forest p-8 text-white sm:flex-row sm:items-center"><div><h2 className="text-[34px] tracking-[-.01em] font-semibold">Check in, cancellation &amp; policies.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/75">Check in from 2:00 pm, check out by 12:00 noon. Read the booking and cancellation terms before you book.</p></div><Button href="/policies" variant="light" icon="none">Hotel policies</Button></div></section>
   </>;
 }
 
