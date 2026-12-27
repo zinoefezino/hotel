@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { rooms, formatMoney } from "../data/hotel";
+import { rooms, formatMoney, sampleWhatsAppMessage, whatsappUrl } from "../data/hotel";
 import RoomGallery from "../components/RoomGallery";
 import Button from "../components/Button";
 import NotFoundPage from "./NotFoundPage";
@@ -19,7 +19,7 @@ export default function RoomDetailPage() {
     <RoomGallery key={room.id} room={room} />
     <section className="grid gap-12 px-[7%] py-16 sm:px-[6%] lg:grid-cols-[1.5fr_1fr] lg:gap-24">
       <div>
-        <h2 className="text-3xl font-medium tracking-tight">Your own place to exhale.</h2>
+        <h2 className="text-3xl font-medium tracking-tight">About this room.</h2>
         <p className="mt-5 max-w-2xl leading-7 text-muted">{room.description}</p>
         <h3 className="mt-10 text-xl font-medium">Inside your room</h3>
         <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">{room.amenities.map((amenity) => <li key={amenity} className="my-1 rounded-sm bg-sage/40 px-4 py-4 text-sm">{amenity}</li>)}</ul>
@@ -27,12 +27,13 @@ export default function RoomDetailPage() {
       <aside className="h-fit rounded-sm bg-sage/60 p-7 lg:sticky lg:top-28">
         
         <p><span className="text-4xl tracking-tight">{formatMoney(room.rate)}</span><span className="text-sm text-muted"> / night</span></p>
-        <p className="mt-4 mb-7 text-sm text-muted">For up to {room.capacity} guests</p>
-        <Button href={`/stay?room=${room.id}`} className="w-full">Plan this stay</Button>
-        <p className="mt-5 text-xs leading-5 text-muted">Sample nightly rate. Your stay planner shows an illustrative subtotal, not live availability.</p>
+        <p className="mt-4 mb-7 text-sm text-muted">For up to {room.capacity} guests · Breakfast included</p>
+        <Button href={whatsappUrl(`${sampleWhatsAppMessage}\n\nRoom I am looking at: ${room.name} (${formatMoney(room.rate)}/night)`)} target="_blank" rel="noreferrer" className="w-full">Book on WhatsApp</Button>
+        <Button href={`/stay?room=${room.id}`} variant="light" className="mt-3 w-full">Check dates &amp; total</Button>
+        <p className="mt-5 text-xs leading-5 text-muted">Sample nightly rate in naira. Availability is confirmed on WhatsApp.</p>
       </aside>
     </section>
-    <section className="px-[7%] pb-20 sm:px-[6%]"><div className="flex flex-col justify-between gap-5 rounded-sm bg-forest p-8 text-white sm:flex-row sm:items-center"><div><h2 className="text-3xl tracking-tight">A few things before you settle in.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/75">Review guest capacity, accessibility questions and the demo booking information before planning your stay.</p></div><Button href="/policies" variant="light">Good to know</Button></div></section>
+    <section className="px-[7%] pb-20 sm:px-[6%]"><div className="flex flex-col justify-between gap-5 rounded-sm bg-forest p-8 text-white sm:flex-row sm:items-center"><div><h2 className="text-3xl tracking-tight">Check-in, cancellation &amp; policies.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/75">Check-in from 2:00 pm, check-out by 12:00 noon. Read the sample booking and cancellation terms before you book.</p></div><Button href="/policies" variant="light">Hotel policies</Button></div></section>
   </>;
 }
 

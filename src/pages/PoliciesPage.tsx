@@ -1,15 +1,18 @@
 import PageIntro from "../components/PageIntro";
 import Button from "../components/Button";
+import { whatsappUrl } from "../data/hotel";
 
 const policies = [
-  ["Arriving and leaving", "Arrival and departure times have not been set for this hotel concept. Confirm them with the property before planning transport."],
-  ["Payments and cancellation", "The stay planner does not collect payment or create a reservation. Deposit, cancellation and refund terms will be displayed before checkout when a booking service is connected."],
-  ["Families and extra guests", "Garden Rooms and Ocean Suites illustrate accommodation for two guests. Pool Residences accommodate up to four. Cots, extra beds and child rates are not currently specified."],
-  ["Accessibility and special requests", "Step-free access, adapted bathrooms, dietary requirements and other arrangements must be confirmed with the property. The current concept does not guarantee these facilities."],
-  ["Privacy in this demo", "Enquiry previews are held in the page's memory and are not submitted or saved to a backend. External photo and map services receive requests when their content loads. Do not enter sensitive information into the demo."],
+  ["Check-in and check-out", "Check-in is from 2:00 pm and check-out is by 12:00 noon. Early check-in and late check-out are available on request, subject to room availability; a fee may apply for late check-out after 2:00 pm. Please bring a valid ID for check-in."],
+  ["Rates and breakfast", "Sample nightly rates: Standard Room ₦45,000, Deluxe Room ₦75,000, Executive Suite ₦120,000. Breakfast, free Wi-Fi, 24/7 power and secure parking are included in every rate."],
+  ["Payment", "Bookings are confirmed on WhatsApp. Payment is by bank transfer or POS at the hotel. A deposit may be requested to hold a room during busy periods; reception will confirm the amount before you pay."],
+  ["Cancellation", "Free cancellation until 6:00 pm the day before arrival. Cancellations after that, and no-shows, are charged the first night. Date changes are free up to 24 hours before arrival, subject to availability."],
+  ["Families and extra guests", "Standard and Deluxe Rooms sleep up to two guests. The Executive Suite sleeps up to four. Extra beds and cots are available on request; ask reception on WhatsApp for current charges."],
+  ["Power, Wi-Fi and parking", "The hotel runs on generator and inverter backup for 24/7 power. Free Wi-Fi is available in all rooms. Parking is gated and guarded inside the compound."],
+  ["Airport pickup and laundry", "Airport pickup and same-day laundry are available on request. Share your flight details or laundry needs on WhatsApp and reception will confirm charges."],
+  ["Privacy on this sample site", "The enquiry form opens WhatsApp with your details filled in; nothing is stored on this website. External photo and map services receive requests when their content loads."],
 ];
 
 export default function PoliciesPage() {
-  return <><PageIntro title="Good to know." description="Clear expectations make for a better stay. These notes explain the current demo; they are not final hotel booking terms." /><section className="grid gap-12 px-[7%] pb-20 sm:px-[6%] md:grid-cols-[.7fr_1.3fr]"><div><h2 className="text-3xl tracking-tight">Before you arrive.</h2><p className="mt-5 mb-7 text-sm leading-7 text-muted">Have a question about your stay? Start with an enquiry.</p><Button href="/contact">Contact & getting here</Button></div><div className="space-y-4">{policies.map(([title, text]) => <details key={title} className="rounded-sm bg-sage/50 p-6"><summary className="min-h-6 text-lg font-medium">{title}</summary><p className="mt-4 text-sm leading-7 text-muted">{text}</p></details>)}</div></section></>;
+  return <><PageIntro title="Check-in, cancellation & hotel policies." description="Sample hotel policies for Aurelia in Warri: check-in and check-out times, payment, cancellation and what is included in the rate." /><section className="grid gap-12 px-[7%] pb-20 sm:px-[6%] md:grid-cols-[.7fr_1.3fr]"><div><h2 className="text-3xl tracking-tight">Before you arrive.</h2><p className="mt-5 mb-7 text-sm leading-7 text-muted">Questions about your stay? Message reception on WhatsApp.</p><div className="flex flex-wrap gap-3"><Button href={whatsappUrl()} target="_blank" rel="noreferrer">Ask on WhatsApp</Button><Button href="/contact" variant="light">Contact &amp; directions</Button></div></div><div className="space-y-4">{policies.map(([title, text]) => <details key={title} className="rounded-sm bg-sage/50 p-6"><summary className="min-h-6 text-lg font-medium">{title}</summary><p className="mt-4 text-sm leading-7 text-muted">{text}</p></details>)}</div></section></>;
 }
-

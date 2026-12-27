@@ -6,7 +6,7 @@ import StayEstimate, { type Estimate } from "./StayEstimate";
 const labelStyle = "min-w-0 text-sm";
 const fieldStyle = "mt-2 block min-h-12 w-full rounded-sm border border-forest/20 bg-white px-3 text-sm text-forest";
 
-export default function StayPlanner({ initialRoom = "garden" }: { initialRoom?: string }) {
+export default function StayPlanner({ initialRoom = "standard" }: { initialRoom?: string }) {
   const [error, setError] = useState("");
   const [estimate, setEstimate] = useState<Estimate | null>(null);
   function clearResult() { setEstimate(null); setError(""); }
@@ -26,7 +26,7 @@ export default function StayPlanner({ initialRoom = "garden" }: { initialRoom?: 
       setEstimate(null); return;
     }
     if (!selected || guests < 1 || !Number.isInteger(guests) || guests > selected.capacity) {
-      setError("For more than two guests, please choose the Pool Residence.");
+      setError("For more than two guests, please choose the Executive Suite.");
       setEstimate(null); return;
     }
     setError("");
@@ -40,11 +40,11 @@ export default function StayPlanner({ initialRoom = "garden" }: { initialRoom?: 
       <label className={labelStyle}>Check out<input className={fieldStyle} name="departure" type="date" required /></label>
       <label className={labelStyle}>Guests<select className={fieldStyle} name="guests" defaultValue="2">{[1,2,3,4].map((n) => <option key={n} value={n}>{n} {n === 1 ? "guest" : "guests"}</option>)}</select></label>
       <label className={labelStyle}>Your room<select className={fieldStyle} name="room" defaultValue={initialRoom}>{rooms.map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}</select></label>
-      <Button type="submit" className="justify-self-start whitespace-nowrap sm:col-span-2 lg:col-span-4">Review sample stay</Button>
+      <Button type="submit" className="justify-self-start whitespace-nowrap sm:col-span-2 lg:col-span-4">See sample total</Button>
     </form>
     {error && <p id="booking-error" className="p-4 text-[13px] text-[#962f24]" role="alert">{error}</p>}
     <div aria-live="polite">{estimate && <StayEstimate estimate={estimate} />}</div>
-    <p className="mt-[18px] text-[10px] text-[#79816f]">Plan a little escape · Sample rates in USD · No payment required</p>
+    <p className="mt-[18px] text-[10px] text-[#79816f]">Sample rates in naira · Breakfast included · No payment taken here</p>
   </div>;
 }
 

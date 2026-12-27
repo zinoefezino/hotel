@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import PreviewBranding from "./components/PreviewBranding";
 import Footer from "./components/Footer";
+import WhatsAppButton from "./components/WhatsAppButton";
 import HomePage from "./pages/HomePage";
 import RoomsPage from "./pages/RoomsPage";
 import RoomDetailPage from "./pages/RoomDetailPage";
@@ -14,7 +15,7 @@ import PoliciesPage from "./pages/PoliciesPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { rooms } from "./data/hotel";
 
-const titles: Record<string, string> = { "/": "A little closer to paradise", "/rooms": "Rooms & suites", "/experiences": "Experiences", "/about": "Our story", "/stay": "Plan your stay", "/contact": "Contact & getting here", "/policies": "Good to know" };
+const titles: Record<string, string> = { "/": "Hotel in GRA, Warri", "/rooms": "Rooms & rates", "/experiences": "Restaurant, pool & local trips", "/about": "About Aurelia, Warri", "/stay": "Plan your stay", "/contact": "Contact & directions", "/policies": "Hotel policies" };
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
@@ -48,6 +49,7 @@ export default function App() {
       </Routes>
     </main>
     <Footer />
+    <WhatsAppButton />
   </BrowserRouter>;
 }
 
