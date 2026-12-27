@@ -15,7 +15,7 @@ export default function Rooms() {
         <div id={`room-preview-${room.id}`} hidden={active !== index}>
           <p className="mt-4 text-sm leading-6 text-muted">{room.description}</p>
           <p className="mt-4 text-xs text-muted">{room.details}</p>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><span className="text-sm font-medium">{formatMoney(room.rate)} / night · Breakfast included</span><span className="flex flex-wrap gap-3"><Button href={`/rooms/${room.id}`}>Explore room</Button><Button href={whatsappUrl(`${sampleWhatsAppMessage}\n\nRoom I am looking at: ${room.name} (${formatMoney(room.rate)}/night)`)} target="_blank" rel="noreferrer">Book on WhatsApp</Button></span></div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><span className="text-sm font-medium">{formatMoney(room.rate)} / night · Breakfast included</span><span className="flex flex-wrap gap-3"><Button href={`/rooms/${room.id}`}>Explore room</Button><Button href={whatsappUrl(`${sampleWhatsAppMessage}\n\nRoom I am looking at: ${room.name} (${formatMoney(room.rate)}/night)`)} target="_blank" rel="noreferrer" aria-label={`Book the ${room.name} on WhatsApp`}>Book this room</Button></span></div>
         </div>
       </div>)}</div>
     </div>

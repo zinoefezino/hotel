@@ -28,7 +28,7 @@ All component styling uses Tailwind utilities. The hero hook updates CSS custom 
 
 Aurelia is a fictional sample hotel in GRA, Warri, Delta State, built by Zee Web Studio to show what a hotel website can do. Sample nightly rates are in naira (Standard ₦45,000, Deluxe ₦75,000, Executive Suite ₦120,000) with breakfast included. Amenities, policies and guest stories are samples. Externally hosted Unsplash images do not depict a real Aurelia property.
 
-The stay planner validates dates and guest capacity and calculates a sample subtotal in naira. Booking and enquiry calls to action open WhatsApp (+234 904 035 5802) with a prefilled message; the enquiry form hands its fields (including dates and guests) off to WhatsApp. No real availability, reservations, payments, or personal-data storage is connected.
+The stay planner validates dates and guest capacity and calculates a sample subtotal in naira. The sticky mobile bar carries the one WhatsApp icon button (+234 904 035 5802, no text label). Contextual booking and room enquiry actions still open WhatsApp with a prefilled message, and the enquiry form hands its fields (including dates and guests) off to WhatsApp. No real availability, reservations, payments, or personal-data storage is connected.
 
 This is a client-rendered React app. A production hotel requiring indexable room pages should add a suitable prerendering or server-rendering strategy.
 
@@ -47,6 +47,7 @@ Production hosting must rewrite non-file requests to `/index.html` for direct li
 - `/experiences`: activity selector and topic-specific enquiry links.
 - `/stay`: sample nightly breakdown in naira, with the enquiry sent on WhatsApp.
 - `/contact`: GRA, Warri map (OpenStreetMap), contact details, and an enquiry form that hands off to WhatsApp. Nothing is stored on the site.
-- `/policies`: sample check-in/check-out, payment and cancellation policies.
+- `/policies`: sample check in and check out, payment and cancellation policies.
+- Home: sample drive times to Warri landmarks and a guest FAQ covering check in, power, parking and cancellation.
 
 The map shows the GRA, Warri area for the sample address. Photography remains illustrative sample imagery.

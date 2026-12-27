@@ -5,8 +5,9 @@ import SiteIcon from "./SiteIcon";
 const itemStyle = "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors";
 
 /**
- * Sticky mobile action bar: call, WhatsApp, or jump to the booking bar.
- * Shown on mobile/tablet only; desktop keeps the header calls to action.
+ * Sticky mobile action bar: call, a WhatsApp icon, or jump to the booking bar.
+ * This is the one WhatsApp icon button on the site; it carries no text label.
+ * Shown on mobile and tablet only.
  */
 export default function MobileActionBar() {
   const { pathname } = useLocation();
@@ -20,9 +21,9 @@ export default function MobileActionBar() {
       <SiteIcon name="call" size={20} />Call
     </a>
     <a href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className={`${itemStyle} bg-[#1faa55] text-white hover:bg-[#178a44]`}>
-      <SiteIcon name="whatsapp" size={20} />WhatsApp
+      <SiteIcon name="whatsapp" size={26} />
     </a>
-    <Link to="/#book" onClick={scrollToBooking} aria-label="Book a room — check dates and rates" className={`${itemStyle} bg-forest text-white hover:bg-[#42604d]`}>
+    <Link to="/#book" onClick={scrollToBooking} aria-label="Book a room, check dates and rates" className={`${itemStyle} bg-forest text-white hover:bg-[#42604d]`}>
       <SiteIcon name="calendar" size={20} />Book
     </Link>
   </nav>;

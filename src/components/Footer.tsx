@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { hotel, navigation, whatsappUrl } from "../data/hotel";
+import { hotel, navigation } from "../data/hotel";
 import SiteIcon from "./SiteIcon";
 
 export default function Footer() {
@@ -25,7 +25,6 @@ export default function Footer() {
         <p className="mt-2">{hotel.address}</p>
         <p><a href={hotel.phoneHref} className="inline-flex min-h-11 items-center transition-colors hover:text-forest">{hotel.phoneDisplay}</a></p>
         <p><a href={`mailto:${hotel.email}`} className="inline-flex min-h-11 items-center transition-colors hover:text-forest">{hotel.email}</a></p>
-        <p><a href={whatsappUrl()} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-forest transition-colors hover:text-muted"><SiteIcon name="whatsapp" size={16} />Book on WhatsApp</a></p>
       </address>
       <button type="button" onClick={backToTop} className="group inline-flex min-h-11 w-fit items-center gap-3 text-xs sm:col-span-2 lg:col-span-1">
         Back to top<span className="grid size-11 place-items-center rounded-full bg-forest text-white transition-colors group-hover:bg-[#42604d]"><SiteIcon name="down" size={18} className="rotate-180" /></span>

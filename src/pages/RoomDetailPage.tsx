@@ -28,12 +28,12 @@ export default function RoomDetailPage() {
         
         <p><span className="text-4xl tracking-tight">{formatMoney(room.rate)}</span><span className="text-sm text-muted"> / night</span></p>
         <p className="mt-4 mb-7 text-sm text-muted">For up to {room.capacity} guests · Breakfast included</p>
-        <Button href={whatsappUrl(`${sampleWhatsAppMessage}\n\nRoom I am looking at: ${room.name} (${formatMoney(room.rate)}/night)`)} target="_blank" rel="noreferrer" className="w-full">Book on WhatsApp</Button>
+        <Button href={whatsappUrl(`${sampleWhatsAppMessage}\n\nRoom I am looking at: ${room.name} (${formatMoney(room.rate)}/night)`)} target="_blank" rel="noreferrer" aria-label={`Book the ${room.name} on WhatsApp`} className="w-full">Book this room</Button>
         <Button href={`/stay?room=${room.id}`} variant="light" className="mt-3 w-full">Check dates &amp; total</Button>
         <p className="mt-5 text-xs leading-5 text-muted">Sample nightly rate in naira. Availability is confirmed on WhatsApp.</p>
       </aside>
     </section>
-    <section className="px-[7%] pb-20 sm:px-[6%]"><div className="flex flex-col justify-between gap-5 rounded-sm bg-forest p-8 text-white sm:flex-row sm:items-center"><div><h2 className="text-3xl tracking-tight">Check-in, cancellation &amp; policies.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/75">Check-in from 2:00 pm, check-out by 12:00 noon. Read the sample booking and cancellation terms before you book.</p></div><Button href="/policies" variant="light">Hotel policies</Button></div></section>
+    <section className="px-[7%] pb-20 sm:px-[6%]"><div className="flex flex-col justify-between gap-5 rounded-sm bg-forest p-8 text-white sm:flex-row sm:items-center"><div><h2 className="text-3xl tracking-tight">Check in, cancellation &amp; policies.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-white/75">Check in from 2:00 pm, check out by 12:00 noon. Read the sample booking and cancellation terms before you book.</p></div><Button href="/policies" variant="light">Hotel policies</Button></div></section>
   </>;
 }
 
