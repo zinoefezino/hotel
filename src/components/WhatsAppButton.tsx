@@ -1,10 +1,29 @@
-import { whatsappUrl } from "../data/hotel";
+import { Link, useLocation } from "react-router-dom";
+import { hotel, whatsappUrl } from "../data/hotel";
 import SiteIcon from "./SiteIcon";
 
-/** Sticky WhatsApp call to action, shown on mobile only. */
-export default function WhatsAppButton() {
-  return <a href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
-    className="fixed right-4 bottom-4 z-40 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#1faa55] px-5 py-3 text-sm font-medium text-white shadow-lg transition-colors hover:bg-[#178a44] lg:hidden">
-    <SiteIcon name="whatsapp" size={20} />WhatsApp us
-  </a>;
+const itemStyle = "flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium transition-colors";
+
+/**
+ * Sticky mobile action bar: call, WhatsApp, or jump to the booking bar.
+ * Shown on mobile/tablet only; desktop keeps the header calls to action.
+ */
+export default function MobileActionBar() {
+  const { pathname } = useLocation();
+  // On the homepage, scroll to the booking bar even if the hash is already set.
+  function scrollToBooking() {
+    if (pathname === "/") document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
+  }
+  return <nav aria-label="Quick booking actions"
+    className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-forest/15 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_24px_rgba(38,60,50,0.12)] backdrop-blur lg:hidden">
+    <a href={hotel.phoneHref} aria-label={`Call Aurelia on ${hotel.phoneDisplay}`} className={`${itemStyle} text-forest hover:bg-sage/60`}>
+      <SiteIcon name="call" size={20} />Call
+    </a>
+    <a href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className={`${itemStyle} bg-[#1faa55] text-white hover:bg-[#178a44]`}>
+      <SiteIcon name="whatsapp" size={20} />WhatsApp
+    </a>
+    <Link to="/#book" onClick={scrollToBooking} aria-label="Book a room — check dates and rates" className={`${itemStyle} bg-forest text-white hover:bg-[#42604d]`}>
+      <SiteIcon name="calendar" size={20} />Book
+    </Link>
+  </nav>;
 }
