@@ -3,13 +3,13 @@ import { photos } from "../data/hotel";
 import { useScrollHeadline } from "../hooks/useScrollHeadline";
 import Button from "./Button";
 
-const headline = "max-w-6xl text-[clamp(60px,16vw,100px)] leading-[.92] font-medium tracking-[-.065em] sm:text-[clamp(88px,11.8vw,180px)]";
+const headline = "max-w-6xl text-[clamp(67.2px,17.9vw,112px)] leading-[.98] font-semibold tracking-[-.01em] sm:text-[clamp(98.6px,13.2vw,201.6px)]";
 
 export default function HeroScroll() {
   const { trackRef, stickyRef } = useScrollHeadline();
   return <section ref={trackRef} aria-label="Welcome to Aurelia" className="relative mx-2.5 h-[calc(max(620px,100svh-72px)+100svh)] text-white [--first-opacity:1] [--first-y:0px] [--second-opacity:0] [--second-y:65px] sm:mx-5 sm:h-[calc(max(600px,100svh-84px)+100svh)]">
     <div ref={stickyRef} className="sticky top-0 isolate grid h-[max(620px,calc(100svh-72px))] items-center overflow-hidden px-[6%] sm:h-[max(600px,calc(100svh-84px))]">
-      <HotelPhoto photo={photos.hero} alt="Palm trees and a swimming pool at a hotel in Warri" priority sizes="(max-width: 639px) 1200px, 100vw" className="absolute inset-0 -z-20 size-full" />
+      <HotelPhoto photo={photos.hero} alt="Palm trees and a swimming pool at a hotel in Warri" priority sizes="(max-width: 639px) 1200px, 100vw" className="hero-photo absolute inset-0 -z-20 size-full" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 to-black/30" />
       <div data-scene="first" className="text-center col-start-1 row-start-1 translate-y-(--first-y) opacity-(--first-opacity) motion-reduce:translate-y-0">
         <h1 className={`${headline} mx-auto`}>Stay somewhere<br className="hidden sm:block" /> you feel.</h1>

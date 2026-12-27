@@ -7,7 +7,7 @@ export function Section({ id, children, className = "" }: { id: string; children
 
 
 export function SectionHeading({ children }: { children: ReactNode }) {
-  return <h2 className="text-[42px] leading-[1.12] font-medium tracking-[-1.8px] sm:text-[clamp(38px,4vw,62px)]">{children}</h2>;
+  return <h2 className="text-[48px] leading-[1.12] font-semibold tracking-[-.01em] sm:text-[clamp(42.6px,4.5vw,69.4px)]">{children}</h2>;
 }
 
 

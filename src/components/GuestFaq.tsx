@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Button from "./Button";
 
 const questions = [
@@ -29,14 +30,14 @@ export default function GuestFaq() {
     <div className="grid gap-10 md:grid-cols-[1fr_1.5fr] md:gap-16">
       <div>
         <div className="flex flex-wrap items-center gap-4">
-          <h2 id="guest-faq-title" className="text-4xl leading-none tracking-[-.05em] sm:text-6xl">Before<br />you book</h2>
+          <h2 id="guest-faq-title" className="text-[42px] leading-[1.05] tracking-[-.01em] sm:text-[68px] font-semibold">Before<br />you book</h2>
           <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">Sample answers</span>
         </div>
         <p className="mt-6 max-w-md text-sm leading-7 text-muted">Check in times, power, parking and cancellation, answered plainly so you can book your Warri stay with confidence.</p>
         <Button href="/policies" variant="light" className="mt-8">Read hotel policies</Button>
       </div>
       <div className="space-y-4">
-        {questions.map((item) => <details key={item.question} className="rounded-sm bg-white p-6">
+        {questions.map((item, index) => <details key={item.question} data-reveal="card" style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties} className="rounded-sm bg-white p-6 hover:shadow-[0_18px_36px_-22px_rgba(38,60,50,0.35)]">
           <summary className="min-h-6 cursor-pointer text-lg font-medium">{item.question}</summary>
           <p className="mt-4 text-sm leading-7 text-muted">{item.answer}</p>
         </details>)}

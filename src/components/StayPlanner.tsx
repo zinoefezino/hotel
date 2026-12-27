@@ -35,7 +35,7 @@ export default function StayPlanner({ initialRoom = "standard" }: { initialRoom?
 
   return <div>
     <form onSubmit={submit} aria-label="Stay estimate" onInput={clearResult} onChange={clearResult}
-      className="grid grid-cols-1 items-end gap-5 rounded-sm bg-sage/40 p-5 text-left sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
+      data-reveal="section" className="grid grid-cols-1 items-end gap-5 rounded-sm bg-sage/40 p-5 text-left sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
       <label className={labelStyle}>Check in<input className={fieldStyle} name="arrival" aria-describedby={error ? "booking-error" : undefined} type="date" required /></label>
       <label className={labelStyle}>Check out<input className={fieldStyle} name="departure" type="date" required /></label>
       <label className={labelStyle}>Guests<select className={fieldStyle} name="guests" defaultValue="2">{[1,2,3,4].map((n) => <option key={n} value={n}>{n} {n === 1 ? "guest" : "guests"}</option>)}</select></label>

@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Bricolage Grotesque Variable", sans-serif;
+  --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
   --color-forest: #263c32;
   --color-muted: #687066;
   --color-sage: #eaeade;
@@ -9,8 +10,60 @@
 
 @layer base {
   :root { font-optical-sizing: auto; font-synthesis: none; }
+  /* Headings in Cormorant Garamond; body copy stays Jost via --font-sans.
+     Cormorant renders small and light, so headings default to semibold
+     and heading sizes are bumped up in the components. */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
   :focus-visible { outline: 3px solid var(--color-forest); outline-offset: 5px; }
   button, summary { cursor: pointer; }
 }
 
-
+/* Slow, elegant reveals for images, cards and section panels.
+   Text and headings are never animated. Elements are only hidden once
+   main.tsx adds .reveal-ready (JS on, motion allowed), so no-JS and
+   reduced-motion visitors always see everything. Only opacity and
+   transform animate, so there is no layout shift. */
+@layer components {
+  [data-reveal] {
+    transition:
+      opacity 1s ease var(--reveal-delay, 0ms),
+      transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+  [data-reveal="image"] {
+    transition-duration: 1.4s, 1.6s;
+  }
+  html.reveal-ready [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  html.reveal-ready [data-reveal="image"]:not(.is-revealed) {
+    transform: scale(1.06);
+  }
+  [data-reveal].reveal-done {
+    transition-delay: 0ms;
+    will-change: auto;
+  }
+  /* Hero photograph settles in slowly; hero text stays still. */
+  .hero-photo {
+    animation: hero-settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes hero-settle {
+    from { opacity: 0.4; transform: scale(1.08); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal], .hero-photo {
+      animation: none;
+      transition: none;
+    }
+    html.reveal-ready [data-reveal]:not(.is-revealed) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

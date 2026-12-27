@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useSearchParams } from "react-router-dom";
 import PageIntro from "../components/PageIntro";
 import StayPlanner from "../components/StayPlanner";
@@ -15,9 +16,9 @@ export default function StayPage() {
   const selected = rooms.find((room) => room.id === params.get("room"))?.id ?? "standard";
   return <>
     <PageIntro title="Plan your stay in Warri." description="Choose your room, dates and guests to see a sample total in naira. Breakfast is included in every rate." />
-    <section aria-label="Plan a hotel stay" className="px-[7%] pb-16 text-center sm:px-[6%]"><div className="mb-8 grid gap-4 text-left sm:grid-cols-3"><div className="rounded-sm bg-sage/60 p-5"><h2 className="font-medium">Choose your stay</h2><p className="mt-2 text-sm text-muted">Select dates, guests and a room.</p></div><div className="rounded-sm bg-sage/40 p-5"><h2 className="font-medium">Review the total</h2><p className="mt-2 text-sm text-muted">See the nightly rate and sample subtotal.</p></div><div className="rounded-sm bg-sage/20 p-5"><h2 className="font-medium">Send on WhatsApp</h2><p className="mt-2 text-sm text-muted">Reception confirms availability and payment.</p></div></div><StayPlanner key={selected} initialRoom={selected} /></section>
+    <section aria-label="Plan a hotel stay" className="px-[7%] pb-16 text-center sm:px-[6%]"><div className="mb-8 grid gap-4 text-left sm:grid-cols-3"><div data-reveal="card" style={{ "--reveal-delay": "0ms" } as CSSProperties} className="rounded-sm bg-sage/60 p-5"><h2 className="font-semibold text-[22px] leading-tight">Choose your stay</h2><p className="mt-2 text-sm text-muted">Select dates, guests and a room.</p></div><div data-reveal="card" style={{ "--reveal-delay": "120ms" } as CSSProperties} className="rounded-sm bg-sage/40 p-5"><h2 className="font-semibold text-[22px] leading-tight">Review the total</h2><p className="mt-2 text-sm text-muted">See the nightly rate and sample subtotal.</p></div><div data-reveal="card" style={{ "--reveal-delay": "240ms" } as CSSProperties} className="rounded-sm bg-sage/20 p-5"><h2 className="font-semibold text-[22px] leading-tight">Send on WhatsApp</h2><p className="mt-2 text-sm text-muted">Reception confirms availability and payment.</p></div></div><StayPlanner key={selected} initialRoom={selected} /></section>
     <section className="grid gap-10 bg-sage px-[7%] py-16 sm:px-[6%] md:grid-cols-[1fr_1.5fr]">
-      <div><h2 className="text-4xl font-medium tracking-tight">Booking questions.</h2><p className="mt-5 text-sm leading-6 text-muted">Rates, breakfast, payment and cancellation — answered before you book.</p></div>
+      <div><h2 className="text-[42px] font-semibold tracking-[-.01em]">Booking questions.</h2><p className="mt-5 text-sm leading-6 text-muted">Rates, breakfast, payment and cancellation — answered before you book.</p></div>
       <div>{questions.map((item) => <details key={item.question} className="py-5"><summary className="text-base font-medium">{item.question}</summary><p className="mt-4 pr-5 text-sm leading-7 text-muted">{item.answer}</p></details>)}</div>
     </section>
   </>;
