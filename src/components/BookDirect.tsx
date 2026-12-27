@@ -1,11 +1,11 @@
-import { whatsappUrl } from "../data/hotel";
+import { Link } from "react-router-dom";
 import SiteIcon from "./SiteIcon";
 
 const rows = [
   {
     label: "Rate",
-    direct: "Our best rate, straight from reception — no booking-site fees added on top.",
-    sites: "Service fees and mark-ups can be added before you pay.",
+    direct: "Our best rate, straight from reception, with no booking site fees added on top.",
+    sites: "Service fees and markups can be added before you pay.",
   },
   {
     label: "Breakfast",
@@ -13,8 +13,8 @@ const rows = [
     sites: "Often sold as an extra, or only on pricier rate plans.",
   },
   {
-    label: "Check-in",
-    direct: "Early check-in and late check-out on request, subject to availability — just ask.",
+    label: "Check in",
+    direct: "Early check in and late check out on request, subject to availability. Just ask.",
     sites: "Fixed times, and any change has to go through the booking site.",
   },
   {
@@ -44,10 +44,10 @@ export default function BookDirect() {
             <p className="text-sm leading-6"><span className="font-medium">{row.label}.</span> <span className="text-white/80">{row.direct}</span></p>
           </li>)}
         </ul>
-        <a href={whatsappUrl()} target="_blank" rel="noreferrer"
-          className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#1faa55] px-5 text-sm font-medium text-white transition-colors hover:bg-[#178a44]">
-          <SiteIcon name="whatsapp" size={18} />Book direct on WhatsApp
-        </a>
+        <Link to="/#book"
+          className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-white px-5 text-sm font-medium text-forest transition-colors hover:bg-sage">
+          Check dates and book direct
+        </Link>
       </div>
 
       <div className="rounded-sm bg-sage/50 p-6 sm:p-8">
@@ -60,6 +60,6 @@ export default function BookDirect() {
         </ul>
       </div>
     </div>
-    <p className="mt-5 text-xs text-muted">Sample comparison for this concept website — direct-booking terms as listed on the policies page.</p>
+    <p className="mt-5 text-xs text-muted">Sample comparison for this concept website. Direct booking terms are listed on the policies page.</p>
   </section>;
 }

@@ -6,8 +6,10 @@ import BookDirect from "../components/BookDirect";
 import Amenities from "../components/Amenities";
 import HomeExperiences from "../components/HomeExperiences";
 import Testimonials from "../components/Testimonials";
+import LocationGuide from "../components/LocationGuide";
+import GuestFaq from "../components/GuestFaq";
 import HomeInvitation from "../components/HomeInvitation";
 
 export default function HomePage() {
-  return <><HeroScroll /><BookingBar /><Story /><Rooms /><BookDirect /><Amenities /><HomeExperiences /><Testimonials /><HomeInvitation /></>;
+  return <><HeroScroll /><BookingBar /><Story /><Rooms /><BookDirect /><Amenities /><HomeExperiences /><Testimonials /><LocationGuide /><GuestFaq /><HomeInvitation /></>;
 }
