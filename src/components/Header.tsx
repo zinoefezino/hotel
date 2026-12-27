@@ -34,7 +34,7 @@ export default function Header() {
     <nav aria-label="Main navigation" className="hidden gap-3 text-[13px] lg:flex">
       {navigation.map((link) => <NavLink key={link.href} to={link.href} end={link.href === "/"} className={({ isActive }) => `rounded-full px-3 py-2 transition-colors ${isActive ? "bg-sage font-medium" : "hover:bg-sage/50"}`}>{link.label}</NavLink>)}
     </nav>
-    <Button href="/stay" className="max-lg:hidden">Plan your stay</Button>
+    <Button href="/stay" icon="none" className="max-lg:hidden">Plan your stay</Button>
     <button ref={toggle} type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen((value) => !value)} className={`grid size-11 place-items-center rounded-full hover:bg-sage lg:hidden ${open ? "invisible" : ""}`}>
       <span aria-hidden="true" className="relative h-5 w-5">
         <span className={`absolute top-[5px] left-0 h-px w-5 bg-current transition-transform duration-300 motion-reduce:transition-none ${open ? "translate-y-[5px] rotate-45" : ""}`} />
@@ -64,7 +64,7 @@ export default function Header() {
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {navigation.map((link) => <NavLink key={link.href} to={link.href} end={link.href === "/"} onClick={closeMenu} className={({ isActive }) => `flex min-h-14 items-center rounded-lg px-2 text-[clamp(22px,3.5vw,32px)] leading-tight tracking-[-.035em] transition-colors ${isActive ? "font-medium text-forest" : "text-muted hover:text-forest"}`}>{link.label}</NavLink>)}
           </nav>
-          <NavLink to="/stay" onClick={closeMenu} className="mt-8 inline-flex min-h-11 items-center justify-center self-start rounded-full bg-sage px-5 py-3 text-sm font-medium text-forest hover:bg-sage/70">Plan your stay</NavLink>
+          <NavLink to="/stay" onClick={closeMenu} className="mt-8 inline-flex min-h-11 items-center justify-center self-start rounded-full border border-sage bg-sage px-6 py-3 text-sm font-medium text-forest hover:border-[#dcdccb] hover:bg-[#dcdccb]">Plan your stay</NavLink>
         </div>
       </div>
     </div>

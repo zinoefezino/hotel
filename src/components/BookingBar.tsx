@@ -72,11 +72,11 @@ export default function BookingBar() {
           </select>
         </label>
         {error
-          ? <span aria-disabled="true" className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-sm bg-white/20 px-5 text-center sm:col-span-2 lg:col-span-1 text-sm font-medium text-white/70">
+          ? <span aria-disabled="true" className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-6 text-center sm:col-span-2 lg:col-span-1 text-sm font-medium text-white/70">
               <SiteIcon name="whatsapp" size={18} />Send enquiry on WhatsApp
             </span>
           : <a href={whatsappUrl(message)} target="_blank" rel="noreferrer"
-              className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-sm bg-[#1faa55] px-5 text-center text-sm font-medium text-white transition-colors hover:bg-[#178a44] sm:col-span-2 lg:col-span-1">
+              className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full border border-[#1faa55] bg-[#1faa55] px-6 text-center text-sm font-medium text-white transition-colors hover:border-[#178a44] hover:bg-[#178a44] sm:col-span-2 lg:col-span-1">
               <SiteIcon name="whatsapp" size={18} />Send enquiry on WhatsApp
             </a>}
       </div>
