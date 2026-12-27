@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
+import PreviewBranding from "./components/PreviewBranding";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import RoomsPage from "./pages/RoomsPage";
@@ -30,6 +31,7 @@ function RouteEffects() {
 export default function App() {
   return <BrowserRouter>
     <RouteEffects />
+    <PreviewBranding />
     <a href="#main" className="fixed -top-20 left-5 z-50 bg-white p-4 focus:top-3">Skip to content</a>
     <Header />
     <main id="main" tabIndex={-1} className="outline-none!">
