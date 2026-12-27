@@ -1,6 +1,6 @@
 # Aurelia — hotel website
 
-A React + TypeScript hotel website built with Vite and Tailwind CSS v4. Uses self-hosted Cormorant Garamond headings, Jost body text, and Hugeicons.
+A React + TypeScript hotel website built with Vite and Tailwind CSS v4. Uses self-hosted Playfair Display headings, Manrope body text, and Hugeicons.
 
 ## Development
 

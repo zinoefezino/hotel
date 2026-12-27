@@ -4,7 +4,7 @@ import Button from "./Button";
 import StayEstimate, { type Estimate } from "./StayEstimate";
 
 const labelStyle = "min-w-0 text-sm";
-const fieldStyle = "mt-2 block min-h-12 w-full rounded-sm border border-forest/20 bg-white px-3 text-sm text-forest";
+const fieldStyle = "mt-2 block min-h-12 w-full min-w-0 max-w-full rounded-sm border border-forest/20 bg-white px-3 text-sm text-forest";
 
 export default function StayPlanner({ initialRoom = "standard" }: { initialRoom?: string }) {
   const [error, setError] = useState("");

@@ -1,7 +1,7 @@
 # Hotel project
 
 ## Stack
-React, TypeScript, Vite, Tailwind CSS v4, Cormorant Garamond + Jost (Fontsource), and Hugeicons.
+React, TypeScript, Vite, Tailwind CSS v4, Playfair Display + Manrope (Fontsource), and Hugeicons.
 
 ## Development
 - Run `npm run dev`; the local preview uses http://127.0.0.1:4321.

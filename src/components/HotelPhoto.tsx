@@ -20,7 +20,7 @@ export default function HotelPhoto({ photo, alt, className = "", priority = fals
     loading={priority ? "eager" : "lazy"}
     fetchPriority={priority ? "high" : undefined}
     decoding="async"
-    className={`w-full object-cover ${className}`}
+    className={`w-full max-w-full object-cover ${className}`}
   />;
 }
 
