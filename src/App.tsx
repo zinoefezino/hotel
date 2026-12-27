@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import PreviewBranding from "./components/PreviewBranding";
 import Footer from "./components/Footer";
-import WhatsAppButton from "./components/WhatsAppButton";
+import MobileActionBar from "./components/WhatsAppButton";
 import HomePage from "./pages/HomePage";
 import RoomsPage from "./pages/RoomsPage";
 import RoomDetailPage from "./pages/RoomDetailPage";
@@ -49,7 +49,7 @@ export default function App() {
       </Routes>
     </main>
     <Footer />
-    <WhatsAppButton />
+    <MobileActionBar />
   </BrowserRouter>;
 }
 
