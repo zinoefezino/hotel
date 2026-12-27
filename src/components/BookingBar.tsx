@@ -3,7 +3,7 @@ import { rooms, formatMoney, sampleWhatsAppMessage, whatsappUrl } from "../data/
 import SiteIcon from "./SiteIcon";
 
 const labelStyle = "min-w-0 text-sm text-white/85";
-const fieldStyle = "mt-2 block min-h-12 w-full rounded-sm border border-white/25 bg-white px-3 text-sm text-forest";
+const fieldStyle = "mt-2 block min-h-12 w-full min-w-0 max-w-full rounded-sm border border-white/25 bg-white px-3 text-sm text-forest";
 
 function toISODate(date: Date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -54,7 +54,7 @@ export default function BookingBar() {
         <h2 id="booking-bar-title" className="text-[28px] font-semibold tracking-[-.01em] sm:text-[34px]">Check your dates</h2>
         <p className="text-sm text-white/75">Breakfast included in every rate</p>
       </div>
-      <div className="mt-6 grid grid-cols-2 items-end gap-4 lg:grid-cols-[1fr_1fr_.7fr_1.2fr_auto]">
+      <div className="mt-6 grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_.7fr_1.2fr_auto]">
         <label className={labelStyle}>Check-in
           <input type="date" value={checkIn} min={today} onChange={(event) => setCheckIn(event.target.value)} className={fieldStyle} />
         </label>
@@ -66,17 +66,17 @@ export default function BookingBar() {
             {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n} {n === 1 ? "guest" : "guests"}</option>)}
           </select>
         </label>
-        <label className={`${labelStyle} col-span-2 lg:col-span-1`}>Room type
+        <label className={`${labelStyle} sm:col-span-2 lg:col-span-1`}>Room type
           <select value={roomId} onChange={(event) => setRoomId(event.target.value)} className={fieldStyle}>
             {rooms.map((item) => <option key={item.id} value={item.id}>{item.name} — {formatMoney(item.rate)}/night</option>)}
           </select>
         </label>
         {error
-          ? <span aria-disabled="true" className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-white/20 px-5 text-sm font-medium text-white/70 lg:col-span-1">
+          ? <span aria-disabled="true" className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-sm bg-white/20 px-5 text-center sm:col-span-2 lg:col-span-1 text-sm font-medium text-white/70">
               <SiteIcon name="whatsapp" size={18} />Send enquiry on WhatsApp
             </span>
           : <a href={whatsappUrl(message)} target="_blank" rel="noreferrer"
-              className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-[#1faa55] px-5 text-sm font-medium whitespace-nowrap text-white transition-colors hover:bg-[#178a44] lg:col-span-1">
+              className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-sm bg-[#1faa55] px-5 text-center text-sm font-medium text-white transition-colors hover:bg-[#178a44] sm:col-span-2 lg:col-span-1">
               <SiteIcon name="whatsapp" size={18} />Send enquiry on WhatsApp
             </a>}
       </div>

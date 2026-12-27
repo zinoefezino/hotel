@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  /* Manrope has no ₦ (U+20A6) glyph, so the naira sign falls back to
+     the system sans in this stack while digits stay Manrope. */
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display Variable", "Playfair Display", Georgia, serif;
   --color-forest: #263c32;
   --color-muted: #687066;
   --color-sage: #eaeade;
@@ -10,13 +12,20 @@
 
 @layer base {
   :root { font-optical-sizing: auto; font-synthesis: none; }
-  /* Headings in Cormorant Garamond; body copy stays Jost via --font-sans.
-     Cormorant renders small and light, so headings default to semibold
-     and heading sizes are bumped up in the components. */
+  /* No horizontal scroll/shake on mobile. overflow-x: clip (not hidden)
+     avoids creating a scroll container, so sticky header/hero keep working. */
+  html, body { overflow-x: clip; }
+  body { max-width: 100%; }
+  /* Grid children may shrink below their content instead of forcing
+     the page wider than the viewport. */
+  :where(.grid) > * { min-width: 0; }
+  img, iframe, video, svg { max-width: 100%; }
+  /* Headings in Playfair Display; body copy stays Manrope via --font-sans. */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
     font-weight: 600;
     letter-spacing: -0.01em;
+    overflow-wrap: break-word;
   }
   :focus-visible { outline: 3px solid var(--color-forest); outline-offset: 5px; }
   button, summary { cursor: pointer; }
@@ -26,7 +35,8 @@
    Text and headings are never animated. Elements are only hidden once
    main.tsx adds .reveal-ready (JS on, motion allowed), so no-JS and
    reduced-motion visitors always see everything. Only opacity and
-   transform animate, so there is no layout shift. */
+   translateY animate — never translateX or scale — so reveals cannot
+   push content sideways or cause horizontal scroll/shake. */
 @layer components {
   [data-reveal] {
     transition:
@@ -41,14 +51,12 @@
     opacity: 0;
     transform: translateY(26px);
   }
-  html.reveal-ready [data-reveal="image"]:not(.is-revealed) {
-    transform: scale(1.06);
-  }
   [data-reveal].reveal-done {
     transition-delay: 0ms;
     will-change: auto;
   }
-  /* Hero photograph settles in slowly; hero text stays still. */
+  /* Hero photograph settles in slowly inside its overflow-hidden hero;
+     hero text stays still. */
   .hero-photo {
     animation: hero-settle 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
