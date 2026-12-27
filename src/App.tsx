@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
+import SampleBar from "./components/SampleBar";
 import PreviewBranding from "./components/PreviewBranding";
 import Footer from "./components/Footer";
 import MobileActionBar from "./components/WhatsAppButton";
@@ -36,6 +37,7 @@ export default function App() {
     <RouteEffects />
     <PreviewBranding />
     <a href="#main" className="fixed -top-20 left-5 z-50 bg-white p-4 focus:top-3">Skip to content</a>
+    <SampleBar />
     <Header />
     <main id="main" tabIndex={-1} className="outline-none!">
       <Routes>
