@@ -4,8 +4,8 @@ import StayPlanner from "./StayPlanner";
 export default function StaySection() {
   return <Section id="stay" className="text-center">
     
-    <SectionHeading>Your next chapter,<br />by the sea.</SectionHeading>
-    <p className="mt-6 mb-10 text-[13px] text-muted">Choose your dates and make a little room for yourself.</p>
+    <SectionHeading>Plan your stay<br />in Warri.</SectionHeading>
+    <p className="mt-6 mb-10 text-[13px] text-muted">Choose your dates, guests and room to see a sample total in naira, breakfast included.</p>
     <StayPlanner />
   </Section>;
 }

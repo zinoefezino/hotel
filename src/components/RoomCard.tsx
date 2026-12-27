@@ -13,9 +13,9 @@ export default function RoomCard({ room }: { room: Room }) {
     
     <div className="mt-5 flex flex-wrap items-baseline justify-between gap-2">
       <h3 className="text-[25px] font-medium"><Link to={`/rooms/${room.id}`} className="hover:text-forest">{room.name}</Link></h3>
-      <span className="whitespace-nowrap text-xs">From {formatMoney(room.rate)}<small className="text-[10px] text-muted"> / night</small></span>
+      <span className="whitespace-nowrap text-xs font-medium">{formatMoney(room.rate)}<small className="text-[10px] text-muted"> / night</small></span>
     </div>
-    <p className="mt-3.5 text-[11px] text-muted">{room.details}</p>
+    <p className="mt-3.5 text-[11px] text-muted">{room.details} · Breakfast included</p>
   </article>;
 }
 

@@ -7,8 +7,8 @@ export default function RoomGallery({ room }: { room: Room }) {
   const [active, setActive] = useState(0);
   const images = [
     { photo: room.image, alt: room.imageAlt, label: "Room inspiration" },
-    { photo: photos.hero, alt: "Resort buildings beside a swimming pool", label: "Around the resort" },
-    { photo: photos.coast, alt: "Waves meeting the sand at sunset", label: "Coastal setting" },
+    { photo: photos.hero, alt: "Hotel buildings beside a swimming pool", label: "Hotel pool & exterior" },
+    { photo: photos.dining, alt: "An elegantly set table in the hotel restaurant", label: "Hotel restaurant" },
   ];
   function move(step: number) { setActive(value => (value + step + images.length) % images.length); }
   return <section aria-label={`${room.name} photo gallery`} className="px-[7%] sm:px-[6%]">
@@ -19,7 +19,7 @@ export default function RoomGallery({ room }: { room: Room }) {
         <button type="button" aria-label="Next photo" onClick={() => move(1)} className="grid size-11 place-items-center rounded-full bg-white text-forest hover:bg-sage"><SiteIcon name="down" className="-rotate-90" /></button>
       </div>
     </div>
-    <div className="mt-4 flex flex-wrap items-center justify-between gap-4"><div className="flex gap-3">{images.map((image, index) => <button key={image.photo} type="button" aria-label={`Show ${image.label.toLowerCase()}`} aria-pressed={active === index} onClick={() => setActive(index)} className={`overflow-hidden rounded-sm p-1 ${active === index ? "bg-forest" : "bg-transparent opacity-60 hover:opacity-100"}`}><HotelPhoto photo={image.photo} alt="" sizes="100px" className="h-14 w-20 sm:h-16 sm:w-24" /></button>)}</div><p aria-live="polite" className="text-xs text-muted">{images[active].label} · Illustrative photography</p></div>
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-4"><div className="flex gap-3">{images.map((image, index) => <button key={image.photo} type="button" aria-label={`Show ${image.label.toLowerCase()}`} aria-pressed={active === index} onClick={() => setActive(index)} className={`overflow-hidden rounded-sm p-1 ${active === index ? "bg-forest" : "bg-transparent opacity-60 hover:opacity-100"}`}><HotelPhoto photo={image.photo} alt="" sizes="100px" className="h-14 w-20 sm:h-16 sm:w-24" /></button>)}</div><p aria-live="polite" className="text-xs text-muted">{images[active].label} · Sample photography</p></div>
   </section>;
 }
 
