@@ -22,7 +22,7 @@ function prettyDate(iso: string) {
 }
 
 /**
- * Hero booking bar: pick dates, guests and a room, see the sample total,
+ * Hero booking bar: pick dates, guests and a room, see the estimated total,
  * then send the whole enquiry to reception on WhatsApp.
  */
 export default function BookingBar() {
@@ -84,7 +84,7 @@ export default function BookingBar() {
         {error
           ? <p role="alert" className="text-[#f3c1b8]">{error}</p>
           : <p><span className="text-xl font-medium">{formatMoney(total)}</span> <span className="text-white/75">estimated total · {nights} {nights === 1 ? "night" : "nights"} in the {room.name} · breakfast included</span></p>}
-        <p className="text-xs text-white/60">Sample estimate — reception confirms availability on WhatsApp. No payment taken here.</p>
+        <p className="text-xs text-white/60">Estimated total — reception confirms availability on WhatsApp. No payment taken here.</p>
       </div>
     </div>
   </section>;

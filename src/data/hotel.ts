@@ -28,6 +28,13 @@ export const photos = {
   suite: "photo-1566665797739-1674de7a421a",
   dining: "photo-1414235077428-338989a2e8c0",
   wellness: "photo-1540555700478-4be289fbecef",
+  cta: "photo-1571896349842-33c89424de2d",
+  stayCta: "photo-1551882547-ff40c63fe5fa",
+  footerBand: "photo-1542314831-068cd1dbfeeb",
+  about: "photo-1590490360182-c33d57733427",
+  local: "photo-1449965408869-eaa3f722e40d",
+  galleryPool: "photo-1584132967334-10e028bd69f7",
+  galleryDining: "photo-1517248135467-4c7edcad34c4",
 };
 
 export const rooms = [
@@ -41,7 +48,7 @@ export type Room = (typeof rooms)[number];
 export const experiences = [
   { icon: "dining", shortLabel: "Restaurant & breakfast", title: "Restaurant & breakfast", description: "Breakfast included with every room, plus lunch and dinner at the hotel restaurant.", image: photos.dining, alt: "An elegantly set restaurant table for an intimate meal", detail: "Start the day with the included breakfast, then come back for Nigerian and continental lunch and dinner without leaving the hotel.", note: "Breakfast included · Lunch & dinner served daily" },
   { icon: "wellness", shortLabel: "Pool & relaxation", title: "Pool & relaxation", description: "A quiet pool and calm corners to unwind after a busy day in Warri.", image: photos.wellness, alt: "Fresh spa towels, a candle, and flowers beside a bottle of lotion", detail: "Take a swim, book a treatment, or simply find a comfortable spot to rest between meetings, events and family visits.", note: "Swimming pool · Treatments by appointment" },
-  { icon: "local", shortLabel: "Around Warri", title: "Getting around Warri", description: "Airport pickup and local trips arranged at reception, with secure parking on site.", image: photos.hero, alt: "Hotel buildings beside a swimming pool", detail: "Share your arrival details on WhatsApp and reception can arrange airport pickup or a car for trips around Warri and Effurun.", note: "Airport pickup on request · Secure parking" },
+  { icon: "local", shortLabel: "Around Warri", title: "Getting around Warri", description: "Airport pickup and local trips arranged at reception, with secure parking on site.", image: photos.local, alt: "A car on the road for a local trip around Warri", detail: "Share your arrival details on WhatsApp and reception can arrange airport pickup or a car for trips around Warri and Effurun.", note: "Airport pickup on request · Secure parking" },
 ] as const;
 
 export const amenities = [

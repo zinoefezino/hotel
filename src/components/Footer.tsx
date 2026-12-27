@@ -4,9 +4,9 @@ import HotelPhoto from "./HotelPhoto";
 import SiteIcon from "./SiteIcon";
 
 /**
- * Footer over a photograph: a deep green overlay keeps every link and
- * contact line readable, and the huge Aurelia display name — the
- * reference for this footer — closes the page at full width.
+ * Footer on a solid deep green background; the photograph sits only
+ * behind the huge Aurelia display name in the band at the very bottom,
+ * under the copyright line.
  */
 export default function Footer() {
   function backToTop() {
@@ -17,10 +17,8 @@ export default function Footer() {
 
   const linkStyle = "flex min-h-11 items-center transition-colors hover:text-white focus-visible:outline-[#d3ab6d]";
 
-  return <footer className="relative isolate overflow-hidden border-t border-white/15 bg-forest px-[6%] pt-16 pb-28 text-white sm:pt-24 lg:pb-10">
-    <HotelPhoto photo={photos.hero} alt="" className="absolute inset-0 -z-20 size-full" sizes="100vw" />
-    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#14231c]/86 via-[#263c32]/80 to-[#14231c]/92" />
-
+  return <footer className="border-t border-white/15 bg-forest text-white">
+    <div className="px-[6%] pt-16 sm:pt-24">
     <div className="grid gap-12 sm:grid-cols-[1.2fr_1fr] lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-start">
       <div>
         <p className="max-w-md font-serif text-[42px] leading-[1.08] font-semibold tracking-[-.01em] sm:text-[56px]">Aurelia Hotel,<br /><span className="text-white/70">GRA, Warri.</span></p>
@@ -47,9 +45,14 @@ export default function Footer() {
 
     <div className="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/20 pt-6 text-xs leading-6 text-white/75 sm:mt-20">
       <span>© {new Date().getFullYear()} Aurelia Hotel, Warri.</span>
-      <span><a href="https://www.zeewebstudio.com/samples" className="font-medium text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-[#d3ab6d]">Sample website by Zee Web Studio</a> · Sample rates and guest stories</span>
+      <span><a href="https://www.zeewebstudio.com/" className="font-medium text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-[#d3ab6d]">Website by Zee Web Studio</a></span>
+    </div>
     </div>
 
-    <Link to="/" aria-label="Aurelia home" className="mt-8 block w-full text-center font-serif text-[23.5vw] leading-[.82] font-semibold tracking-[-.015em] text-white [overflow-wrap:anywhere] transition-colors duration-700 hover:text-sage focus-visible:outline-offset-[-4px] focus-visible:outline-[#d3ab6d] sm:mt-12 lg:text-[21vw]">Aurelia<span aria-hidden="true" className="text-[#d3ab6d]">.</span></Link>
+    <div className="relative isolate mt-10 overflow-hidden sm:mt-14">
+      <HotelPhoto photo={photos.footerBand} alt="" className="absolute inset-0 -z-20 size-full" sizes="100vw" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#14231c]/86 via-[#263c32]/80 to-[#14231c]/92" />
+      <Link to="/" aria-label="Aurelia home" className="block w-full px-[6%] pt-10 pb-28 text-center font-serif text-[23.5vw] leading-[.82] font-semibold tracking-[-.015em] text-white [overflow-wrap:anywhere] transition-colors duration-700 hover:text-sage focus-visible:outline-offset-[-4px] focus-visible:outline-[#d3ab6d] sm:pt-14 lg:pb-12 lg:text-[21vw]">Aurelia<span aria-hidden="true" className="text-[#d3ab6d]">.</span></Link>
+    </div>
   </footer>;
 }

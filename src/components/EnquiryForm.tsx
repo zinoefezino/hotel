@@ -31,7 +31,7 @@ export default function EnquiryForm({ initialTopic = "Planning a stay", initialM
     const lines = [
       sampleWhatsAppMessage,
       "",
-      "Sample enquiry details:",
+      "Enquiry details:",
       `Name: ${name}`,
       `WhatsApp: ${phone}`,
       `Topic: ${topic}`,
