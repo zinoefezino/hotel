@@ -4,11 +4,13 @@ type Props = {
   className?: string;
   priority?: boolean;
   sizes?: string;
+  reveal?: boolean;
 };
 
-export default function HotelPhoto({ photo, alt, className = "", priority = false, sizes = "100vw" }: Props) {
+export default function HotelPhoto({ photo, alt, className = "", priority = false, sizes = "100vw", reveal = false }: Props) {
   const imageUrl = (width: number) => `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=${width}&q=90`;
   return <img
+    data-reveal={reveal ? "image" : undefined}
     src={imageUrl(1600)}
     srcSet={[640, 960, 1440, 1920, 2560].map((width) => `${imageUrl(width)} ${width}w`).join(", ")}
     sizes={sizes}

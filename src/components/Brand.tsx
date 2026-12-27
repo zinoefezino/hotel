@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 export default function Brand() {
-  return <Link to="/" aria-label="Aurelia home" className="shrink-0 text-[30px] leading-none font-medium tracking-[-.065em] sm:text-[34px]">Aurelia</Link>;
+  return <Link to="/" aria-label="Aurelia home" className="shrink-0 font-serif text-[34px] leading-none font-semibold tracking-[-.01em] sm:text-[38px]">Aurelia</Link>;
 }
 
 

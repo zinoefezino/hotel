@@ -20,10 +20,10 @@ export default function RoomsPage() {
         <button onClick={() => { setGuests(1); setBudget(0); setSort("recommended"); }} className="min-h-11 px-3 text-sm hover:bg-white" type="button">Reset filters</button>
       </div>
       <p role="status" className="mb-7 text-sm text-muted">{visible.length} {visible.length === 1 ? "room matches" : "rooms match"} your preferences · Sample rates in naira, breakfast included · Confirm availability on WhatsApp</p>
-      {visible.length ? <div className="grid gap-8 md:grid-cols-3">{visible.map(room => <RoomCard key={room.id} room={room} />)}</div> : <div className="py-14 text-center"><h2 className="text-3xl tracking-tight">No rooms match those filters.</h2><p className="mt-4 text-muted">Try increasing your budget or changing the guest count.</p></div>}
+      {visible.length ? <div className="grid gap-8 md:grid-cols-3">{visible.map((room, index) => <RoomCard key={room.id} room={room} revealDelay={index * 140} />)}</div> : <div className="py-14 text-center"><h2 className="text-[34px] tracking-[-.01em] font-semibold">No rooms match those filters.</h2><p className="mt-4 text-muted">Try increasing your budget or changing the guest count.</p></div>}
     </section>
     <section className="bg-forest px-[7%] py-16 text-white sm:px-[6%]">
-      <h2 className="text-4xl tracking-tight">Compare rooms &amp; rates.</h2>
+      <h2 className="text-[42px] tracking-[-.01em] font-semibold">Compare rooms &amp; rates.</h2>
       <div className="mt-8 overflow-x-auto"><table className="w-full min-w-[580px] text-left text-sm"><caption className="sr-only">Compare room types, guest capacity and sample rates</caption><thead><tr><th scope="col" className="py-4 pr-5">Your space</th>{rooms.map(room => <th scope="col" key={room.id} className="p-4 font-medium">{room.name}</th>)}</tr></thead><tbody>{[
         ["Guests", ...rooms.map(r => `Up to ${r.capacity}`)],
         ["Size", ...rooms.map(r => r.details.split(" · ")[0])],

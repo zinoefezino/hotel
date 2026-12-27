@@ -47,7 +47,7 @@ export default function EnquiryForm({ initialTopic = "Planning a stay", initialM
   }
 
   return <div>
-    <h2 className="text-4xl tracking-tight">Send an enquiry on WhatsApp.</h2>
+    <h2 className="text-[42px] tracking-[-.01em] font-semibold">Send an enquiry on WhatsApp.</h2>
     <p id="enquiry-note" className="mt-4 mb-7 max-w-xl text-sm leading-7 text-muted">Fill in your details and dates, then send — the form opens WhatsApp with your enquiry ready to go. Nothing is stored on this website.</p>
     <form aria-label="WhatsApp enquiry form" aria-describedby="enquiry-note" onSubmit={submit} onInput={() => { setSentUrl(""); setError(""); }} className="grid gap-5 sm:grid-cols-2">
       <label className="text-sm">Your name<input required name="name" autoComplete="name" maxLength={100} className={inputStyle} /></label>
@@ -61,6 +61,6 @@ export default function EnquiryForm({ initialTopic = "Planning a stay", initialM
       <div className="sm:col-span-2"><Button type="submit">Send via WhatsApp</Button></div>
     </form>
     {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
-    {sentUrl && <div role="status" className="mt-7 rounded-sm bg-sage p-6"><h3 className="text-2xl tracking-tight">Opening WhatsApp…</h3><p className="mt-2 text-sm leading-6">Your enquiry is filled in and ready to send. If WhatsApp did not open, <a href={sentUrl} target="_blank" rel="noreferrer" className="font-medium underline">tap here to send it</a>.</p></div>}
+    {sentUrl && <div role="status" className="mt-7 rounded-sm bg-sage p-6"><h3 className="text-[28px] tracking-[-.01em] font-semibold">Opening WhatsApp…</h3><p className="mt-2 text-sm leading-6">Your enquiry is filled in and ready to send. If WhatsApp did not open, <a href={sentUrl} target="_blank" rel="noreferrer" className="font-medium underline">tap here to send it</a>.</p></div>}
   </div>;
 }

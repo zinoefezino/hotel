@@ -49,9 +49,9 @@ export default function BookingBar() {
   const message = `${sampleWhatsAppMessage}\n\nBooking enquiry:\nCheck-in: ${prettyDate(checkIn)}\nCheck-out: ${prettyDate(checkOut)}\nGuests: ${guests}\nRoom: ${room.name} (${formatMoney(room.rate)}/night)\nNights: ${nights}\nEstimated total: ${formatMoney(total)}, breakfast included.\n\nPlease confirm availability.`;
 
   return <section id="book" aria-labelledby="booking-bar-title" className="scroll-mt-24 px-[7%] pt-10 sm:px-[6%] sm:pt-14">
-    <div className="rounded-sm bg-forest p-5 text-white sm:p-8">
+    <div data-reveal="section" className="rounded-sm bg-forest p-5 text-white sm:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="booking-bar-title" className="text-2xl font-medium tracking-tight sm:text-3xl">Check your dates</h2>
+        <h2 id="booking-bar-title" className="text-[28px] font-semibold tracking-[-.01em] sm:text-[34px]">Check your dates</h2>
         <p className="text-sm text-white/75">Breakfast included in every rate</p>
       </div>
       <div className="mt-6 grid grid-cols-2 items-end gap-4 lg:grid-cols-[1fr_1fr_.7fr_1.2fr_auto]">

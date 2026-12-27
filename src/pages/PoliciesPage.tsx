@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import PageIntro from "../components/PageIntro";
 import Button from "../components/Button";
 
@@ -13,5 +14,5 @@ const policies = [
 ];
 
 export default function PoliciesPage() {
-  return <><PageIntro title="Check in, cancellation & hotel policies." description="Sample hotel policies for Aurelia in Warri: check in and check out times, payment, cancellation and what is included in the rate." /><section className="grid gap-12 px-[7%] pb-20 sm:px-[6%] md:grid-cols-[.7fr_1.3fr]"><div><h2 className="text-3xl tracking-tight">Before you arrive.</h2><p className="mt-5 mb-7 text-sm leading-7 text-muted">Questions about your stay? Message reception on WhatsApp.</p><div className="flex flex-wrap gap-3"><Button href="/contact">Contact &amp; directions</Button></div></div><div className="space-y-4">{policies.map(([title, text]) => <details key={title} className="rounded-sm bg-sage/50 p-6"><summary className="min-h-6 text-lg font-medium">{title}</summary><p className="mt-4 text-sm leading-7 text-muted">{text}</p></details>)}</div></section></>;
+  return <><PageIntro title="Check in, cancellation & hotel policies." description="Sample hotel policies for Aurelia in Warri: check in and check out times, payment, cancellation and what is included in the rate." /><section className="grid gap-12 px-[7%] pb-20 sm:px-[6%] md:grid-cols-[.7fr_1.3fr]"><div><h2 className="text-[34px] tracking-[-.01em] font-semibold">Before you arrive.</h2><p className="mt-5 mb-7 text-sm leading-7 text-muted">Questions about your stay? Message reception on WhatsApp.</p><div className="flex flex-wrap gap-3"><Button href="/contact">Contact &amp; directions</Button></div></div><div className="space-y-4">{policies.map(([title, text], index) => <details key={title} data-reveal="card" style={{ "--reveal-delay": `${index * 90}ms` } as CSSProperties} className="rounded-sm bg-sage/50 p-6"><summary className="min-h-6 text-lg font-medium">{title}</summary><p className="mt-4 text-sm leading-7 text-muted">{text}</p></details>)}</div></section></>;
 }

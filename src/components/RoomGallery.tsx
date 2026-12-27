@@ -13,7 +13,7 @@ export default function RoomGallery({ room }: { room: Room }) {
   function move(step: number) { setActive(value => (value + step + images.length) % images.length); }
   return <section aria-label={`${room.name} photo gallery`} className="px-[7%] sm:px-[6%]">
     <div className="relative overflow-hidden bg-sage">
-      <HotelPhoto photo={images[active].photo} alt={images[active].alt} priority className="h-[340px] sm:h-[60vh] sm:min-h-[420px]" />
+      <HotelPhoto reveal photo={images[active].photo} alt={images[active].alt} priority className="h-[340px] sm:h-[60vh] sm:min-h-[420px]" />
       <div className="absolute right-4 bottom-4 flex gap-2">
         <button type="button" aria-label="Previous photo" onClick={() => move(-1)} className="grid size-11 place-items-center rounded-full bg-white text-forest hover:bg-sage"><SiteIcon name="down" className="rotate-90" /></button>
         <button type="button" aria-label="Next photo" onClick={() => move(1)} className="grid size-11 place-items-center rounded-full bg-white text-forest hover:bg-sage"><SiteIcon name="down" className="-rotate-90" /></button>

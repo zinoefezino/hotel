@@ -42,7 +42,7 @@ export default function Testimonials() {
       <div className="flex flex-wrap items-center gap-4">
         <h2
           id="testimonials-title"
-          className="text-[42px] leading-tight font-medium tracking-[-.05em] sm:text-6xl"
+          className="text-[48px] leading-tight font-semibold tracking-[-.01em] sm:text-[68px]"
         >
           What guests say
         </h2>
@@ -61,11 +61,11 @@ export default function Testimonials() {
             >
               <span
                 aria-hidden="true"
-                className="block h-14 text-8xl leading-none text-forest sm:h-20 sm:text-9xl"
+                className="block h-14 font-serif text-8xl leading-none text-forest sm:h-20 sm:text-9xl"
               >
                 “
               </span>
-              <blockquote className="mt-4 text-[clamp(26px,3.1vw,44px)] leading-[1.2] font-medium tracking-[-.045em]">
+              <blockquote className="font-serif mt-4 text-[clamp(29.1px,3.5vw,49.3px)] leading-[1.2] font-semibold tracking-[-.01em]">
                 {story.quote}
               </blockquote>
               <figcaption className="mt-7 text-sm text-muted sm:mt-9">

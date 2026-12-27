@@ -12,7 +12,7 @@ export default function Footer() {
   return <footer className="overflow-hidden bg-white px-[6%] pt-16 pb-24 text-forest sm:pt-24 lg:pb-8">
     <div className="grid gap-10 sm:grid-cols-[1.2fr_1fr] lg:grid-cols-[1.4fr_1fr_1fr_auto] lg:items-start">
       <div>
-        <p className="max-w-md text-4xl leading-[1.08] tracking-[-.05em] sm:text-5xl">Aurelia Hotel,<br /><span className="text-muted">GRA, Warri.</span></p>
+        <p className="max-w-md font-serif text-[42px] leading-[1.08] font-semibold tracking-[-.01em] sm:text-[56px]">Aurelia Hotel,<br /><span className="text-muted">GRA, Warri.</span></p>
         <p className="mt-5 max-w-sm text-sm leading-7 text-muted">Rooms from ₦45,000 a night with breakfast included, 24/7 power, free Wi-Fi and secure parking.</p>
       </div>
       <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-7 gap-y-1 text-sm lg:grid-cols-1">
@@ -31,6 +31,6 @@ export default function Footer() {
       </button>
     </div>
     <div className="mt-14 flex flex-wrap items-center justify-between gap-3 text-xs text-muted sm:mt-20"><span>© {new Date().getFullYear()} Aurelia Hotel, Warri.</span><span>Sample website by Zee Web Studio · Sample rates and guest stories</span></div>
-    <Link to="/" aria-label="Aurelia home" className="mt-6 block text-center text-[25vw] leading-[.85] font-medium tracking-[-.075em] transition-colors hover:text-muted focus-visible:outline-offset-[-4px] sm:mt-10">Aurelia</Link>
+    <Link to="/" aria-label="Aurelia home" className="mt-6 block text-center font-serif text-[25vw] leading-[.85] font-semibold tracking-[-.01em] transition-colors duration-700 hover:text-muted focus-visible:outline-offset-[-4px] sm:mt-10">Aurelia</Link>
   </footer>;
 }

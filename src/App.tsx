@@ -14,11 +14,13 @@ import ContactPage from "./pages/ContactPage";
 import PoliciesPage from "./pages/PoliciesPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { rooms } from "./data/hotel";
+import { useReveal } from "./hooks/useReveal";
 
 const titles: Record<string, string> = { "/": "Hotel in GRA, Warri", "/rooms": "Rooms & rates", "/experiences": "Restaurant, pool & local trips", "/about": "About Aurelia, Warri", "/stay": "Plan your stay", "/contact": "Contact & directions", "/policies": "Hotel policies" };
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
+  useReveal(pathname);
   useEffect(() => {
     const room = rooms.find((item) => pathname === `/rooms/${item.id}`);
     document.title = `${room?.name ?? titles[pathname] ?? "Page not found"} — Aurelia`;
