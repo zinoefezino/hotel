@@ -19,7 +19,7 @@ export default function LocationGuide() {
           <h2 id="location-guide-title" className="text-[42px] leading-[1.05] tracking-[-.01em] sm:text-[68px] font-semibold">Minutes from<br />where you<br />need to be.</h2>
         </div>
         <p className="mt-6 max-w-md text-sm leading-7 text-muted">Aurelia sits in GRA, Warri, close to the roads guests use most. Reception can arrange airport pickup and local trips, and parking is gated and guarded inside the compound.</p>
-        <Button href="/contact" className="mt-8">Contact &amp; directions</Button>
+        <Button href="/contact" icon="local" className="mt-8">Contact &amp; directions</Button>
       </div>
       <div>
         <p className="flex items-center gap-2 text-sm font-medium"><SiteIcon name="local" size={18} className="text-forest" />Sample drive times from Aurelia</p>

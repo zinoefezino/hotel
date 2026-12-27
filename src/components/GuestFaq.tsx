@@ -34,7 +34,7 @@ export default function GuestFaq() {
           <span className="rounded-full bg-white px-3 py-1 text-xs font-medium">Sample answers</span>
         </div>
         <p className="mt-6 max-w-md text-sm leading-7 text-muted">Check in times, power, parking and cancellation, answered plainly so you can book your Warri stay with confidence.</p>
-        <Button href="/policies" variant="light" className="mt-8">Read hotel policies</Button>
+        <Button href="/policies" variant="light" icon="none" className="mt-8">Read hotel policies</Button>
       </div>
       <div className="space-y-4">
         {questions.map((item, index) => <details key={item.question} data-reveal="card" style={{ "--reveal-delay": `${index * 100}ms` } as CSSProperties} className="rounded-sm bg-white p-6 hover:shadow-[0_18px_36px_-22px_rgba(38,60,50,0.35)]">

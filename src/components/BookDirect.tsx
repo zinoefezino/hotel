@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
+import Button from "./Button";
 import SiteIcon from "./SiteIcon";
 
 const rows = [
@@ -45,10 +45,7 @@ export default function BookDirect() {
             <p className="text-sm leading-6"><span className="font-medium">{row.label}.</span> <span className="text-white/80">{row.direct}</span></p>
           </li>)}
         </ul>
-        <Link to="/#book"
-          className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-white px-5 text-sm font-medium text-forest transition-colors hover:bg-sage">
-          Check dates and book direct
-        </Link>
+        <Button href="/#book" variant="light" icon="calendar" className="mt-8">Check dates and book direct</Button>
       </div>
 
       <div data-reveal="card" style={{ "--reveal-delay": "140ms" } as CSSProperties} className="rounded-sm bg-sage/50 p-6 sm:p-8">

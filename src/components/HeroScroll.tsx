@@ -19,7 +19,7 @@ export default function HeroScroll() {
       <div data-scene="second" aria-hidden="true" inert className="col-start-1 row-start-1 translate-y-(--second-y) opacity-(--second-opacity) motion-reduce:translate-y-0">
         <h1 className={headline}>Rooms in GRA,<br />Warri.</h1>
         <p className="mt-8 max-w-md text-base leading-relaxed text-white/90 sm:mt-10 sm:text-lg">Standard rooms from ₦45,000 a night with breakfast included, 24/7 power, free Wi-Fi and secure parking.</p>
-        <div className="mt-7 flex flex-wrap gap-3 sm:mt-8"><Button href="/rooms" variant="light">See rooms &amp; rates</Button><Button href="/#book">Check your dates</Button></div>
+        <div className="mt-7 flex flex-wrap gap-3 sm:mt-8"><Button href="/rooms" variant="light">See rooms &amp; rates</Button><Button href="/#book" variant="outline" icon="calendar">Check your dates</Button></div>
       </div>
     </div>
   </section>;

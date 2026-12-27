@@ -88,7 +88,7 @@ export default function Testimonials() {
               type="button"
               onClick={() => move(-1)}
               aria-label="Previous testimonial"
-              className="grid size-12 place-items-center rounded-full border border-forest/30 transition-colors hover:bg-forest hover:text-white motion-reduce:transition-none"
+              className="grid size-12 place-items-center rounded-full border border-forest/35 bg-transparent transition-colors hover:border-forest hover:bg-forest hover:text-white motion-reduce:transition-none"
             >
               <SiteIcon name="down" size={22} className="rotate-90" />
             </button>
@@ -96,7 +96,7 @@ export default function Testimonials() {
               type="button"
               onClick={() => move(1)}
               aria-label="Next testimonial"
-              className="grid size-12 place-items-center rounded-full bg-forest text-white transition-colors hover:bg-[#42604d] motion-reduce:transition-none"
+              className="grid size-12 place-items-center rounded-full border border-forest bg-forest text-white transition-colors hover:border-[#42604d] hover:bg-[#42604d] motion-reduce:transition-none"
             >
               <SiteIcon name="down" size={22} className="-rotate-90" />
             </button>
