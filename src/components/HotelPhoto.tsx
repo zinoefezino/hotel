@@ -8,7 +8,10 @@ type Props = {
 };
 
 export default function HotelPhoto({ photo, alt, className = "", priority = false, sizes = "100vw", reveal = false }: Props) {
-  const imageUrl = (width: number) => `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=${width}&q=90`;
+  const imageUrl = (width: number) =>
+    photo.startsWith("http")
+      ? `${photo}${photo.includes("?") ? "&" : "?"}w=${width}`
+      : `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=${width}&q=90`;
   return <img
     data-reveal={reveal ? "image" : undefined}
     src={imageUrl(1600)}
