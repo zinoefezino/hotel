@@ -45,6 +45,7 @@ export default function Footer() {
 
     <div className="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/20 pt-6 text-xs leading-6 text-white/75 sm:mt-20">
       <span>© {new Date().getFullYear()} Aurelia Hotel, Warri.</span>
+      <span>Sample website. Details shown are examples.</span>
       <span><a href="https://www.zeewebstudio.com/" className="font-medium text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-[#d3ab6d]">Website by Zee Web Studio</a></span>
     </div>
     </div>

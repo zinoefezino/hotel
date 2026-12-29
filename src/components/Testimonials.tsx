@@ -101,6 +101,10 @@ export default function Testimonials() {
             </button>
           </div>
         </div>
+        <p className="mt-6 text-sm text-muted">
+          Sample reviews, replaced with your own guests&apos; words when your
+          site is built.
+        </p>
       </div>
     </section>
   );
