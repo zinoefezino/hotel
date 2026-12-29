@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { rooms, formatMoney, sampleWhatsAppMessage, whatsappUrl } from "../data/hotel";
-import SiteIcon from "./SiteIcon";
 
 const labelStyle = "min-w-0 text-sm text-white/85";
 const fieldStyle = "mt-2 block min-h-12 w-full min-w-0 max-w-full rounded-sm border border-white/25 bg-white px-3 text-sm text-forest";
@@ -73,11 +72,11 @@ export default function BookingBar() {
         </label>
         {error
           ? <span aria-disabled="true" className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-6 text-center sm:col-span-2 lg:col-span-1 text-sm font-medium text-white/70">
-              <SiteIcon name="whatsapp" size={18} />Send enquiry on WhatsApp
+              Send enquiries
             </span>
           : <a href={whatsappUrl(message)} target="_blank" rel="noreferrer"
               className="inline-flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-full border border-[#1faa55] bg-[#1faa55] px-6 text-center text-sm font-medium text-white transition-colors hover:border-[#178a44] hover:bg-[#178a44] sm:col-span-2 lg:col-span-1">
-              <SiteIcon name="whatsapp" size={18} />Send enquiry on WhatsApp
+              Send enquiries
             </a>}
       </div>
       <div aria-live="polite" className="mt-5 flex flex-wrap items-baseline justify-between gap-2 text-sm">
